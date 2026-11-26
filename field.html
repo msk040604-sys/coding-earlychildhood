@@ -1,0 +1,847 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>코딩과 유아교육 | 처음 만나는 파이썬</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f8fc;
+  color: #34445b;
+  font-family: "Malgun Gothic", sans-serif;
+}
+
+header {
+  padding: 20px 7%;
+  background: white;
+  border-bottom: 1px solid #e8edf4;
+}
+
+header a {
+  color: #5279d9;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 40px 22px;
+}
+
+.hero {
+  padding: 40px 30px;
+  margin-bottom: 30px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #edf4ff, #f8faff, #eef7ff);
+  border: 1px solid #e3ebf8;
+  box-shadow: 0 8px 24px rgba(75, 110, 170, 0.06);
+}
+.hero h1 {
+  font-size: 32px;
+  line-height: 1.5;
+  color: #34445b;
+  margin-bottom: 14px;
+}
+
+.hero p {
+  color: #687b95;
+  line-height: 1.9;
+  font-size: 16px;
+}
+.tag {
+  display: inline-block;
+  background: white;
+  color: #5479d5;
+  padding: 8px 13px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: 35px;
+  margin: 20px 0;
+  line-height: 1.4;
+}
+
+.hero p {
+  line-height: 1.9;
+  color: #62748e;
+}
+
+.section {
+  margin-top: 40px;
+}
+
+.section h2 {
+  margin-bottom: 10px;
+}
+
+.sub {
+  color: #8794a8;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.filters button {
+  padding: 12px 18px;
+  border: 1px solid #dce4f0;
+  border-radius: 30px;
+  background: white;
+  color: #53647d;
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: #537be0;
+  color: white;
+  border-color: #537be0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e5eaf2;
+  border-radius: 18px;
+  padding: 23px;
+}
+
+.card .emoji {
+  font-size: 34px;
+}
+
+.card h3 {
+  margin: 14px 0 8px;
+}
+
+.card p {
+  line-height: 1.8;
+  color: #718096;
+}
+
+.card button {
+  margin-top: 10px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #edf2ff;
+  color: #5277d4;
+  cursor: pointer;
+}
+
+.detail {
+  display: none;
+  margin-top: 15px;
+  padding: 17px;
+  background: #f5f8ff;
+  border-radius: 12px;
+  line-height: 1.8;
+}
+
+.detail.show {
+  display: block;
+}
+
+.tip {
+  background: #fff8e8;
+  border-radius: 18px;
+  padding: 25px;
+  margin-top: 35px;
+  line-height: 1.9;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #9aa6b8;
+}
+
+/* 놀이 아이디어 생성 도구 */
+.idea-form {
+  margin-top: 18px;
+  display: grid;
+  gap: 13px;
+}
+
+.idea-form label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.idea-form input,
+.idea-form select,
+.idea-form textarea {
+  width: 100%;
+  margin-top: 7px;
+  padding: 12px;
+  border: 1px solid #dce4f0;
+  border-radius: 10px;
+  background: white;
+  color: #34445b;
+  font-size: 15px;
+}
+
+.idea-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.idea-action {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 13px;
+  background: #537be0;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 3px 8px rgba(83, 123, 224, 0.15);
+}
+
+.idea-action:hover {
+  background: #4169cf;
+  transform: translateY(-1px);
+} {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: #537be0;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.idea-result {
+  display: none;
+  margin-top: 18px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #dce4f0;
+  border-radius: 12px;
+  line-height: 1.8;
+}
+
+.idea-result.show {
+  display: block;
+}
+
+.idea-result pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: "Malgun Gothic", sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+@media(max-width:700px) {
+  main {
+    padding: 25px 16px;
+  }
+
+  .hero {
+    padding: 26px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+.hero {
+  padding: 26px 20px;
+  border-radius: 18px;
+}
+
+.hero h1 {
+  font-size: 24px;
+}
+
+.hero p {
+  font-size: 14px;
+}
+}
+/* 놀이 유형별 예시 버튼 */
+.example-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+  display: grid;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.example-title {
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+.example-buttons button {
+  padding: 14px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #455570;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.example-buttons button:hover {
+  background: #edf3ff;
+  border-color: #b8cbf7;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(83, 123, 224, 0.10);
+}
+
+.example-buttons button:active {
+  transform: scale(0.98);
+}
+
+.example-buttons button:hover {
+  background: #e7efff;
+  transform: translateY(-1px);
+}
+.reset-action {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce4f0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #64748b;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.reset-action:hover {
+  background: #f1f5f9;
+}
+/* 카드 디자인 통일 */
+.card {
+  background: #ffffff;
+  border: 1px solid #e6eaf2;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 4px 12px rgba(45, 65, 100, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* 카드에 마우스를 올렸을 때 */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(83, 123, 224, 0.10);
+}
+
+/* 카드 제목 */
+.card h3 {
+  color: #34445b;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+/* 카드 설명 */
+.card p {
+  color: #718096;
+  line-height: 1.8;
+}
+
+/* 카드 안의 이모지 */
+.card .emoji {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+/* 모바일 화면 카드 디자인 */
+@media (max-width: 600px) {
+  .card {
+    padding: 18px;
+    border-radius: 15px;
+  }
+
+  .card h3 {
+    font-size: 17px;
+  }
+
+  .card p {
+    font-size: 14px;
+  }
+
+  .card .emoji {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">← 처음 만나는 파이썬</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <span class="tag">STEP 03 · 유아교육과 코딩</span>
+
+  <h1>코딩은 컴퓨터만을 위한 것이 아니에요 🌱</h1>
+
+  <p>
+    코딩에서 배우는 순서, 규칙, 반복, 문제 해결은<br>
+    유아들의 놀이와 교사의 수업에도 연결할 수 있어요.<br>
+    어렵게 생각하지 말고 우리 교실에서 활용할 방법을 찾아봐요.
+  </p>
+</section>
+
+<section class="section">
+  <h2>어디에 활용할 수 있을까요?</h2>
+
+  <p class="sub">
+    관심 있는 영역을 선택하고 유아교육과 연결되는 아이디어를 살펴보세요.
+  </p>
+
+  <div class="filters">
+    <button class="active" onclick="filterCards('all', this)">전체 보기</button>
+    <button onclick="filterCards('play', this)">놀이 속 코딩</button>
+    <button onclick="filterCards('class', this)">수업 아이디어</button>
+    <button onclick="filterCards('teacher', this)">교사 업무 활용</button>
+  </div>
+
+  <div class="grid" id="cardGrid">
+
+    <article class="card" data-category="play">
+      <div class="emoji">🐾</div>
+      <h3>친구에게 길 안내하기</h3>
+      <p>
+        앞으로, 뒤로, 오른쪽, 왼쪽 명령을 사용해
+        친구나 로봇을 목적지까지 움직여 봐요.
+      </p>
+
+      <button onclick="toggleDetail(this)">활동 자세히 보기</button>
+
+      <div class="detail">
+        <strong>준비물</strong><br>
+        방향 카드, 바닥 격자, 인형<br><br>
+
+        <strong>놀이 방법</strong><br>
+        바닥에 출발점과 도착점을 정하고,
+        친구에게 이동 순서를 말해 길을 안내해요.
+        잘못된 길로 갔다면 명령을 바꾸어 다시 도전해요.<br><br>
+
+        <strong>코딩 연결</strong><br>
+        순서대로 명령하기, 오류 수정하기, 문제 해결하기
+      </div>
+    </article>
+
+    <article class="card" data-category="play">
+      <div class="emoji">🔁</div>
+      <h3>반복 동작 놀이</h3>
+      <p>
+        같은 동작을 정해진 규칙에 따라 반복하며
+        반복의 의미를 몸으로 경험해요.
+      </p>
+
+      <button onclick="toggleDetail(this)">활동 자세히 보기</button>
+
+      <div class="detail">
+        <strong>준비물</strong><br>
+        동작 그림 카드, 음악<br><br>
+
+        <strong>놀이 방법</strong><br>
+        손뼉 두 번, 점프 한 번과 같은 동작을 정해
+        반복해요. 유아가 새로운 반복 규칙을 만들어
+        친구에게 알려줄 수도 있어요.<br><br>
+
+        <strong>코딩 연결</strong><br>
+        반복, 패턴, 규칙 발견
+      </div>
+    </article>
+
+    <article class="card" data-category="class">
+      <div class="emoji">🌷</div>
+      <h3>계절별 식물 관찰 기록</h3>
+      <p>
+        식물의 변화를 기록하고 날짜에 따라
+        달라지는 모습을 비교해 봐요.
+      </p>
+
+      <button onclick="toggleDetail(this)">활동 자세히 보기</button>
+
+      <div class="detail">
+        <strong>준비물</strong><br>
+        식물 사진, 관찰 기록지, 날짜 카드<br><br>
+
+        <strong>활동 방법</strong><br>
+        식물을 관찰한 날짜와 모습을 기록해요.
+        기록을 순서대로 모아 식물이 자라는 과정을
+        비교하고 변화의 규칙을 발견해요.<br><br>
+
+        <strong>코딩 연결</strong><br>
+        데이터 기록, 순서, 변화 관찰
+      </div>
+    </article>
+
+    <article class="card" data-category="class">
+      <div class="emoji">🧩</div>
+      <h3>하루 일과 순서 맞추기</h3>
+      <p>
+        유치원에서 경험하는 일과를 순서대로 배열하고
+        다음에 할 일을 생각해 봐요.
+      </p>
+
+      <button onclick="toggleDetail(this)">활동 자세히 보기</button>
+
+      <div class="detail">
+        <strong>준비물</strong><br>
+        등원, 놀이, 간식, 바깥놀이, 귀가 그림 카드<br><br>
+
+        <strong>활동 방법</strong><br>
+        하루 일과 그림 카드를 순서대로 놓아 봐요.
+        순서가 바뀌면 어떤 일이 생길지 이야기하고,
+        새로운 일과를 직접 만들어 봐요.<br><br>
+
+        <strong>코딩 연결</strong><br>
+        순차 구조, 알고리즘, 논리적 사고
+      </div>
+    </article>
+
+    <article class="card" data-category="teacher">
+      <div class="emoji">📋</div>
+      <h3>반복되는 업무 정리하기</h3>
+      <p>
+        교사가 매일 반복하는 업무를 순서대로 정리해
+        효율적인 업무 흐름을 생각해 봐요.
+      </p>
+
+      <button onclick="toggleDetail(this)">활용 자세히 보기</button>
+
+      <div class="detail">
+        <strong>활용 예시</strong><br>
+        아침 준비 → 출석 확인 → 놀이 준비 → 자료 정리<br><br>
+
+        <strong>활용 방법</strong><br>
+        매일 반복하는 업무를 순서대로 정리하고
+        체크리스트로 만들어 빠뜨리는 일이 없도록 해요.
+        AI를 활용해 체크리스트 초안을 만들 수도 있어요.<br><br>
+
+        <strong>코딩 연결</strong><br>
+        순서, 반복 작업, 자동화
+      </div>
+    </article>
+
+    
+<article class="card" data-category="teacher">
+  <div class="emoji">💡</div>
+  <h3>AI로 놀이 아이디어 확장하기</h3>
+  <p>
+    하나의 놀이 주제를 입력하고 연령과 상황에 맞는
+    다양한 놀이 아이디어를 얻어 봐요.
+  </p>
+
+  <button onclick="toggleDetail(this)">활용 자세히 보기</button>
+
+  <div class="detail">
+    <strong>🌱 나만의 놀이 아이디어 만들기</strong>
+    <p>
+      놀이 주제와 유아의 연령, 목표를 선택해
+      AI에게 놀이 아이디어를 요청해 보세요.
+    </p>
+
+    <div class="idea-form">
+
+<div class="example-buttons">
+  <p class="example-title">🌼 예시로 먼저 체험해 보세요!</p>
+
+  <button type="button" onclick="fillExample('body')">
+    🍂 신체 놀이 예시
+  </button>
+
+  <button type="button" onclick="fillExample('art')">
+    🎨 미술 놀이 예시
+  </button>
+
+  <button type="button" onclick="fillExample('language')">
+    🗣️ 언어 놀이 예시
+  </button>
+
+  <button type="button" onclick="fillExample('science')">
+    🔬 수·과학 놀이 예시
+  </button>
+</div>
+
+      <label for="ideaTopic">놀이 주제</label>
+      <input type="text" id="ideaTopic" placeholder="예: 가을 낙엽, 바다, 공룡">
+
+      <label for="ideaAge">유아 연령</label>
+      <select id="ideaAge">
+        <option value="만 3세">만 3세</option>
+        <option value="만 4세" selected>만 4세</option>
+        <option value="만 5세">만 5세</option>
+        <option value="혼합 연령">혼합 연령</option>
+      </select>
+
+      <label for="ideaType">놀이 유형</label>
+      <select id="ideaType">
+        <option>신체 놀이</option>
+        <option>역할 놀이</option>
+        <option>쌓기 놀이</option>
+        <option>미술 놀이</option>
+        <option>언어 놀이</option>
+        <option>수·과학 놀이</option>
+        <option>바깥 놀이</option>
+        <option>자유 놀이</option>
+      </select>
+
+      <label for="ideaGoal">놀이 목표</label>
+      <textarea id="ideaGoal" placeholder="예: 낙엽의 색과 모양을 관찰하고 자연의 변화를 느끼기"></textarea>
+
+      <label for="ideaMaterials">사용할 재료 (선택)</label>
+      <input type="text" id="ideaMaterials" placeholder="예: 낙엽, 돋보기, 바구니">
+
+      <button class="idea-action" onclick="generateIdeaPrompt()">
+        ✨ 놀이 아이디어 요청문 만들기
+      </button>
+      <button type="button" class="reset-action" onclick="resetIdeaForm()">
+  ↺ 처음부터 다시 작성하기
+</button>
+    </div>
+
+    <div id="ideaResult" class="idea-result">
+      <strong>AI에게 전달할 요청문</strong>
+      <pre id="ideaPromptText"></pre>
+
+      <button class="idea-action" onclick="copyIdeaPrompt()">
+        📋 요청문 복사하기
+      </button>
+
+<button class="idea-action" onclick="openChatGPT()">
+  💬 ChatGPT로 놀이 아이디어 받아보기
+</button>
+
+    </div>
+  </div>
+</article>
+
+  </div>
+</section>
+
+<section class="tip">
+  <h3>🌼 기억해 주세요</h3>
+
+  코딩은 반드시 컴퓨터 앞에서 코드를 작성하는 것부터 시작하지 않아도 돼요.
+  유아가 순서를 정하고, 규칙을 발견하고, 문제를 해결하고,
+  자신의 생각을 표현하는 과정에서도 코딩적 사고를 경험할 수 있어요.
+
+  <br><br>
+
+  교사는 코딩을 어려운 기술로만 바라보기보다,
+  유아의 놀이와 배움을 확장하는 하나의 도구로 활용할 수 있어요.
+</section>
+
+</main>
+
+<footer>
+  처음 만나는 파이썬 · 초보 교사를 위한 코딩 교육
+</footer>
+
+<script>
+
+function filterCards(category, button) {
+  const cards = document.querySelectorAll(".card");
+  const buttons = document.querySelectorAll(".filters button");
+
+  buttons.forEach(btn => btn.classList.remove("active"));
+  button.classList.add("active");
+
+  cards.forEach(card => {
+    if (category === "all" || card.dataset.category === category) {
+      card.style.display = "";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+
+function toggleDetail(button) {
+  const detail = button.nextElementSibling;
+  const isOpen = detail.classList.contains("show");
+
+  detail.classList.toggle("show");
+
+  button.textContent = isOpen
+    ? "활용 자세히 보기"
+    : "내용 접기";
+}
+
+function generateIdeaPrompt() {
+  const topic = document.getElementById("ideaTopic").value.trim();
+  const age = document.getElementById("ideaAge").value;
+  const type = document.getElementById("ideaType").value;
+  const goal = document.getElementById("ideaGoal").value.trim();
+  const materials = document.getElementById("ideaMaterials").value.trim();
+
+  if (!topic) {
+    alert("놀이 주제를 먼저 입력해 주세요!");
+    document.getElementById("ideaTopic").focus();
+    return;
+  }
+
+  const prompt = `너는 유아의 발달과 놀이 중심 교육과정을 잘 이해하는 유아교육 전문가야.
+
+[놀이 계획 조건]
+- 놀이 주제: ${topic}
+- 유아 연령: ${age}
+- 놀이 유형: ${type}
+- 놀이 목표: ${goal || "주제와 관련된 탐색과 경험을 즐기기"}
+- 활용 재료: ${materials || "교실에서 쉽게 구할 수 있는 재료"}
+
+위 조건에 맞는 유아 놀이 아이디어를 제안해 줘.
+
+다음 내용을 포함해 줘.
+1. 놀이 이름
+2. 놀이를 시작할 수 있는 흥미로운 상황
+3. 구체적인 놀이 방법과 진행 과정
+4. 교사가 준비할 재료
+5. 놀이 중 교사가 할 수 있는 발문
+6. 유아가 스스로 탐색하고 주도할 수 있는 방법
+7. 놀이를 더 확장할 수 있는 아이디어
+
+교사가 일방적으로 설명하는 활동보다는 유아가 직접 탐색하고 선택하며 경험하는 놀이 중심으로 작성해 줘.
+정해진 답을 강요하지 말고 유아의 다양한 생각과 표현을 존중해 줘.
+실제 유치원 실제 유치원 교실에서 활용할 수 있도록 구체적이고 현실적으로 작성해 줘.`;
+
+  document.getElementById("ideaPromptText").textContent = prompt;
+
+  const result = document.getElementById("ideaResult");
+  result.classList.add("show");
+
+  result.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+}
+
+
+async function copyIdeaPrompt() {
+  const prompt = document.getElementById("ideaPromptText").textContent;
+
+  try {
+    await navigator.clipboard.writeText(prompt);
+    alert("요청문이 복사되었어요! AI 채팅에 붙여넣어 보세요.");
+  } catch (error) {
+    alert("복사에 실패했어요. 요청문을 직접 선택하여 복사해 주세요.");
+  }
+}
+
+function openChatGPT() {
+  const prompt = document.getElementById("ideaPromptText").textContent;
+
+  // ChatGPT 새 창 열기
+  window.open("https://chatgpt.com/", "_blank");
+
+  // 만들어진 요청문 복사하기
+  navigator.clipboard.writeText(prompt)
+    .then(() => {
+      alert("요청문이 복사되었어요! ChatGPT에 붙여넣어 주세요.");
+    })
+    .catch(() => {
+      alert("ChatGPT가 열렸어요. 요청문 복사 버튼을 눌러 복사한 뒤 붙여넣어 주세요.");
+    });
+}
+
+function fillExample(type) {
+  const examples = {
+    body: {
+      topic: "가을 낙엽",
+      age: "만 4세",
+      playType: "신체 놀이",
+      goal: "낙엽의 색과 모양을 관찰하고 자연을 느껴보기",
+      materials: "낙엽, 바구니, 돋보기"
+    },
+
+    art: {
+      topic: "알록달록 가을 나무",
+      age: "만 4세",
+      playType: "미술 놀이",
+      goal: "다양한 색과 재료를 활용하여 가을 나무를 자유롭게 표현하기",
+      materials: "도화지, 색종이, 물감, 나뭇잎"
+    },
+
+    language: {
+      topic: "동물 친구들의 이야기",
+      age: "만 5세",
+      playType: "언어 놀이",
+      goal: "동물의 특징을 표현하고 친구들과 이야기를 만들어 보기",
+      materials: "동물 그림 카드, 그림책, 이야기 카드"
+    },
+
+    science: {
+      topic: "물에 뜨는 것과 가라앉는 것",
+      age: "만 4세",
+      playType: "수·과학 놀이",
+      goal: "다양한 물체를 물에 넣어 보며 뜨고 가라앉는 현상을 탐색하기",
+      materials: "물통, 물, 나뭇잎, 돌, 플라스틱 뚜껑"
+    }
+  };
+
+  const selected = examples[type];
+
+  if (!selected) {
+    alert("예시를 불러오지 못했어요.");
+    return;
+  }
+
+  document.getElementById("ideaTopic").value = selected.topic;
+  document.getElementById("ideaAge").value = selected.age;
+  document.getElementById("ideaType").value = selected.playType;
+  document.getElementById("ideaGoal").value = selected.goal;
+  document.getElementById("ideaMaterials").value = selected.materials;
+
+  document.getElementById("ideaResult").classList.remove("show");
+
+  alert("예시가 입력되었어요! 내용을 확인하고 놀이 아이디어를 만들어 보세요.");
+}
+function resetIdeaForm() {
+  document.getElementById("ideaTopic").value = "";
+  document.getElementById("ideaAge").value = "만 4세";
+  document.getElementById("ideaType").selectedIndex = 0;
+  document.getElementById("ideaGoal").value = "";
+  document.getElementById("ideaMaterials").value = "";
+
+  document.getElementById("ideaResult").classList.remove("show");
+
+  document.getElementById("ideaTopic").focus();
+}
+</script>
+
+</body>
+</html>
+
