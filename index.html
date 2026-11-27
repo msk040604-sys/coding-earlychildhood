@@ -1,460 +1,566 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>유아교육 AI 플래너</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: "Malgun Gothic", sans-serif;
-  background: #f6f8fc;
-  color: #34445b;
-}
-
-header {
-  padding: 22px 7%;
-  background: white;
-  border-bottom: 1px solid #e8edf4;
-}
-
-header h1 {
-  margin: 0;
-  font-size: 23px;
-  color: #4569b5;
-}
-
-header p {
-  margin: 8px 0 0;
-  color: #8290a5;
-  font-size: 14px;
-}
-
-main {
-  max-width: 900px;
-  margin: auto;
-  padding: 35px 20px 60px;
-}
-
-.hero {
-  padding: 45px 30px;
-  margin-bottom: 35px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #edf4ff, #f8faff, #eef7ff);
-  border: 1px solid #e3ebf8;
+:root{--ink:#42536b;--mint:#dff4eb;--mint2:#bde8d6;--peach:#ffe8d8;--cream:#fffaf2;--lav:#eee9ff;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:linear-gradient(180deg,#fffaf4 0%,#f4fbf8 100%);line-height:1.65}
+header{padding:18px 7%;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.8);border-bottom:1px solid #edf1ef;position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+.brand{font-weight:800;color:#4c7868;font-size:1.1rem}
+.brand span{margin-right:7px}
+main{max-width:1050px;margin:0 auto;padding:30px 20px 70px}
+.hero{background:linear-gradient(135deg,#fff5e9,#effaf5 60%,#f3efff);border:1px solid #f0e9df;border-radius:30px;padding:clamp(24px,5vw,52px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:18px;overflow:hidden;min-height:370px}
+.tag{display:inline-block;background:white;color:#658a79;padding:7px 13px;border-radius:999px;font-size:.84rem;font-weight:700;border:1px solid #e4f0e9}
+.hero h1{font-size:clamp(2rem,4vw,3.15rem);line-height:1.25;margin:18px 0;color:#3f5b54;letter-spacing:-.04em}
+.hero h1 em{font-style:normal;color:#e59b72}
+.hero p{color:#66798b;margin:0 0 22px}
+.hero-art {
+  position: relative;
   text-align: center;
+  min-height: 280px;
+  padding: 15px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
 }
 
-.tag {
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 250, 242, 0.95) 0%,
+    rgba(239, 250, 245, 0.65) 50%,
+    transparent 75%
+  );
+  filter: blur(35px);
+  z-index: -1;
+}
+.hero-art img {
+  width: min(100%, 750px);
+  height: auto;
+  object-fit: contain;
+  animation: characterFloat 3s ease-in-out infinite;
+
+  
+
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 78%,
+    rgba(0,0,0,.9) 88%,
+    transparent 100%
+  );
+
+  filter: drop-shadow(0 8px 12px rgba(75,95,90,.05));
+}
+
+@keyframes characterFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+/* 별 장식 기본 설정 */
+.decor {
+  position: absolute;
   display: inline-block;
-  padding: 8px 15px;
-  background: white;
-  color: #537be0;
-  border-radius: 30px;
-  font-size: 13px;
-}
-
-.hero h2 {
-  margin: 22px 0 14px;
-  font-size: 32px;
-  line-height: 1.5;
-}
-
-.hero p {
-  color: #687b95;
-  line-height: 1.9;
-}
-
-.section {
-  margin-top: 35px;
-}
-
-.section h2 {
-  font-size: 22px;
-  margin-bottom: 10px;
-}
-
-.sub {
-  color: #8290a5;
-  line-height: 1.8;
-  margin-bottom: 22px;
-}
-
-.type-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-}
-
-.type-card {
-  padding: 23px;
-  border: 2px solid #e5eaf2;
-  border-radius: 17px;
-  background: white;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.type-card:hover {
-  border-color: #a9bff0;
-  transform: translateY(-3px);
-}
-
-.type-card.active {
-  border-color: #537be0;
-  background: #f0f5ff;
-}
-
-.type-card .emoji {
-  font-size: 30px;
-}
-
-.type-card h3 {
-  margin: 12px 0 8px;
-  font-size: 17px;
-}
-
-.type-card p {
+  color: #f0bb74;
+  will-change: transform, opacity;
+  z-index: 5;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: none !important;
+  padding: 0 !important;
   margin: 0;
-  color: #8290a5;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.decor.one {
+  top: 12%;
+  left: 12%;
+  font-size: 24px;
+  animation: floatStar 2.5s ease-in-out infinite;
+}
+
+.decor.two {
+  right: 12%;
+  top: 22%;
+  font-size: 19px;
+  animation: floatStar 3s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.decor.three {
+  bottom: 10%;
+  left: 22%;
+  font-size: 18px;
+  animation: floatStar 2.8s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+@keyframes floatStar {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-18px) rotate(15deg);
+    opacity: 1;
+  }
+}
+.decor.cloud {
+  top: 8%;
+  right: 28%;
+  font-size: 30px;
+  animation: cloudMove 4s ease-in-out infinite;
+}
+
+.decor.flower {
+  bottom: 12%;
+  right: 15%;
+  font-size: 27px;
+  animation: flowerMove 2.5s ease-in-out infinite;
+}
+
+.decor.book {
+  bottom: 5%;
+  right: 35%;
+  font-size: 30px;
+  animation: bookFloat 3s ease-in-out infinite;
+}
+
+@keyframes cloudMove {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(15px); }
+}
+
+@keyframes flowerMove {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes bookFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* 첫 번째 별 - 위아래로 둥둥 */
+.decor.one {
+  top: 12%;
+  left: 12%;
+  font-size: 24px;
+  animation: starUpDown 2.8s ease-in-out infinite;
+}
+
+/* 두 번째 별 - 좌우로 살짝 움직임 */
+.decor.two {
+  right: 12%;
+  top: 22%;
+  font-size: 19px;
+  animation: starSide 3.5s ease-in-out infinite;
+}
+
+/* 세 번째 별 - 커졌다 작아지며 떠오름 */
+.decor.three {
+  bottom: 10%;
+  left: 22%;
+  font-size: 18px;
+  animation: starPulse 2.4s ease-in-out infinite;
+}
+
+/* 위아래 움직임 */
+@keyframes starUpDown {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-18px) rotate(15deg);
+    opacity: 1;
+  }
+}
+
+/* 좌우 움직임 */
+@keyframes starSide {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-12px, -10px);
+    opacity: 1;
+  }
+}
+
+/* 반짝이며 크기 변화 */
+@keyframes starPulse {
+  0%, 100% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-12px) scale(1.3);
+    opacity: 1;
+  }
+}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:14px;padding:13px 18px;font-weight:700;transition:transform .15s,filter .15s}
+button:hover{transform:translateY(-2px);filter:brightness(1.02)}
+.primary{background:#76b99b;color:white;box-shadow:0 6px 16px rgba(91,159,126,.18)}
+.start{font-size:1.03rem;padding:15px 22px}
+.section{display:none;margin-top:32px;scroll-margin-top:85px}
+.section.show{display:block;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.section-head{text-align:center;margin:0 0 20px}
+.section-head h2{margin:0;color:#48665d;font-size:1.6rem}
+.section-head p{color:#7c8998;margin:5px 0}
+.form-box,.result{background:white;border:1px solid #e9efec;border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 10px 28px rgba(67,92,84,.05)}
+.example{background:#fff3df;color:#b18449;margin-bottom:18px}
+label{display:block;font-weight:700;margin:17px 0 8px}
+input,select,textarea{width:100%;border:1px solid #dfe8e4;border-radius:12px;padding:13px 14px;font:inherit;color:var(--ink);background:#fcfdfc;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#8bc7a9;box-shadow:0 0 0 3px #e7f6ed}
+textarea{min-height:105px;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.secondary{background:#f2f5f6;color:#657486}
+.result{display:none;margin-top:25px;scroll-margin-top:85px}
+.result.show{display:block;animation:appear .35s ease}
+.result h2{color:#48665d;margin-top:0}
+#promptText{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fbf9;border:1px solid #edf1ef;border-radius:16px;padding:18px;color:#536579;font:15px/1.7 inherit;max-height:520px;overflow:auto}
+.notice{display:none;margin:18px 0;padding:16px 18px;background:#fff7e8;border:1px solid #f5ead2;border-radius:16px;color:#856f4b}
+.notice.show{display:block}
+footer{text-align:center;padding:24px 16px;color:#8c9a9b;font-size:.9rem}
+@media(max-width:720px){header{padding:15px 5%}.hero{grid-template-columns:1fr;text-align:center;padding:25px 20px;gap:0}.hero-art{min-height:210px;order:2}.hero-copy{order:1}.hero h1{font-size:2.25rem}.hero-art img{max-width:340px}.actions button{flex:1}.form-box,.result{padding:17px}}
+
+}
+/* 작은 반짝이 효과 */
+.sparkle {
+  position: absolute;
+  color: #f5c76e;
+  font-size: 16px;
+  pointer-events: none;
+  z-index: 6;
+  animation: sparkleTwinkle 2s ease-in-out infinite;
+}
+
+.sparkle.one {
+  top: 18%;
+  left: 30%;
+  animation-delay: 0s;
+}
+
+.sparkle.two {
+  top: 42%;
+  right: 12%;
+  font-size: 12px;
+  animation-delay: 0.7s;
+}
+
+.sparkle.three {
+  bottom: 20%;
+  left: 15%;
   font-size: 13px;
-  line-height: 1.7;
+  animation-delay: 1.2s;
 }
 
-.form-box {
-  margin-top: 25px;
-  padding: 25px;
-  background: white;
-  border: 1px solid #e5eaf2;
-  border-radius: 18px;
+.sparkle.four {
+  bottom: 35%;
+  right: 28%;
+  animation-delay: 0.4s;
 }
 
-.form-box label {
-  display: block;
-  margin-bottom: 17px;
-  font-weight: bold;
-  font-size: 14px;
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.5) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4) rotate(45deg);
+  }
+}
+/* 하트와 별이 떠오르는 효과 */
+.sparkle.heart-one {
+  left: 18%;
+  top: 55%;
+  color: #efa9a9;
+  font-size: 25px;
+  animation: heartFloat 3.5s ease-in-out infinite;
 }
 
-.form-box input,
-.form-box select,
-.form-box textarea {
-  display: block;
-  width: 100%;
-  margin-top: 8px;
-  padding: 13px;
-  border: 1px solid #dce4f0;
-  border-radius: 10px;
-  font-size: 14px;
-  font-family: inherit;
-  color: #34445b;
+.sparkle.heart-two {
+  right: 20%;
+  top: 65%;
+  color: #efa9a9;
+  font-size: 18px;
+  animation: heartFloat 4s ease-in-out infinite 1s;
 }
 
-.form-box textarea {
-  min-height: 90px;
-  resize: vertical;
+.sparkle.star-five {
+  left: 48%;
+  top: 12%;
+  color: #f2c66d;
+  font-size: 20px;
+  animation: heartFloat 3s ease-in-out infinite .5s;
 }
 
-.example-btn {
-  padding: 10px 15px;
-  margin-bottom: 18px;
-  border: 1px solid #dce4f0;
-  border-radius: 10px;
-  background: #f5f8ff;
-  color: #537be0;
-  cursor: pointer;
+@keyframes heartFloat {
+  0%, 100% {
+    opacity: .2;
+    transform: translateY(8px) scale(.7) rotate(-10deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-18px) scale(1.2) rotate(10deg);
+  }
 }
 
-.action-btn {
-  width: 100%;
-  padding: 15px;
+
+/* 요청문 완성 반짝이 효과 */
+.magic-star {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  color: #f2c66d;
+  font-size: 24px;
+  animation: magicSparkle 1s ease-out forwards;
+}
+
+@keyframes magicSparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.3) rotate(40deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5) translateY(-35px) rotate(90deg);
+  }
+}
+/* 배경음악 버튼 */
+.bgm-button {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10000;
   border: none;
-  border-radius: 12px;
-  background: #537be0;
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.action-btn:hover {
-  background: #4169cf;
-}
-
-.reset-btn {
-  width: 100%;
-  margin-top: 10px;
-  padding: 12px;
-  border: 1px solid #dce4f0;
-  border-radius: 12px;
-  background: white;
-  color: #64748b;
-  cursor: pointer;
-}
-
-.result {
-  display: none;
-  margin-top: 25px;
-  padding: 23px;
-  background: #f0f5ff;
-  border: 1px solid #dce6fa;
-  border-radius: 16px;
-}
-
-.result.show {
-  display: block;
-}
-
-.result pre {
-  white-space: pre-wrap;
-  word-break: break-word;
-  font-family: inherit;
+  border-radius: 30px;
+  padding: 12px 18px;
+  background: #e4f4eb;
+  color: #526b60;
   font-size: 14px;
-  line-height: 1.9;
-}
-
-.result button {
-  width: 100%;
-  margin-top: 10px;
-  padding: 13px;
-  border: none;
-  border-radius: 10px;
-  background: #537be0;
-  color: white;
-  font-weight: bold;
   cursor: pointer;
-}
-
-.notice {
-  margin-top: 35px;
-  padding: 22px;
-  border-radius: 15px;
-  background: #fff8e8;
-  line-height: 1.9;
-  font-size: 14px;
-}
-
-footer {
-  padding: 30px;
-  text-align: center;
-  color: #9aa6b8;
-  font-size: 13px;
-}
-
-@media(max-width:650px) {
-  main {
-    padding: 25px 15px 45px;
-  }
-
-  .hero {
-    padding: 32px 20px;
-  }
-
-  .hero h2 {
-    font-size: 25px;
-  }
-
-  .type-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .form-box {
-    padding: 18px;
-  }
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 </style>
 </head>
-
 <body>
-
-<header>
-  <h1>🌱 유아교육 AI 플래너</h1>
-  <p>교사의 생각을 AI가 이해할 수 있는 요청문으로</p>
-</header>
-
+<header><div class="brand"><span>🌱</span>유아교육 AI 플래너</div><span style="font-size:.85rem;color:#82948b">교사의 아이디어를 응원해요</span></header>
 <main>
-
 <section class="hero">
-  <span class="tag">유아교육 현장을 위한 AI 활용 도구</span>
-
-  <h2>
-    수업과 놀이 계획,<br>
-    이제 AI와 함께 시작해요!
-  </h2>
-
-  <p>
-    AI에게 무엇을 어떻게 요청해야 할지 막막하셨나요?<br>
-    계획하고 싶은 활동의 기본 정보만 입력하면<br>
-    구체적인 AI 요청문을 만들어 드려요.
-  </p>
-
-  <button class="action-btn start-btn" onclick="showPlanner()">
-    ✏️ AI 요청문 만들기
-  </button>
-</section>
-
-
-
-<section class="section" id="plannerSection" style="display:none;">
-  <p class="sub">
-    자세하게 입력할수록 원하는 결과에 가까운 요청문을 만들 수 있어요.
-  </p>
-
-  <div class="form-box">
-
-    <button class="example-btn" onclick="fillExample()">
-      🌼 예시 내용 자동 입력하기
-    </button>
-
-    <label>
-      활동 주제 *
-      <input id="topic" placeholder="예: 가을 낙엽">
-    </label>
-
-    <label>
-      유아 연령
-      <select id="age">
-        <option>만 3세</option>
-        <option selected>만 4세</option>
-        <option>만 5세</option>
-        <option>혼합 연령</option>
-      </select>
-    </label>
-
-    <label>
-      활동 유형
-      <select id="activity">
-        <option>신체 활동</option>
-        <option>미술 활동</option>
-        <option>언어 활동</option>
-        <option>수·과학 활동</option>
-        <option>음악 활동</option>
-        <option>바깥놀이</option>
-        <option>자유 놀이</option>
-        <option>기타</option>
-      </select>
-    </label>
-
-    <label>
-      활동 목표
-      <textarea id="goal" placeholder="예: 낙엽의 색과 모양을 관찰하고 자연을 느껴보기"></textarea>
-    </label>
-
-    <label>
-      활용할 재료
-      <input id="materials" placeholder="예: 낙엽, 바구니, 돋보기">
-    </label>
-
-    <label>
-      추가로 고려할 사항
-      <textarea id="extra" placeholder="예: 교실에서 쉽게 준비할 수 있는 재료를 활용하고 싶어요."></textarea>
-    </label>
-
-    <button class="action-btn" onclick="generatePrompt()">
-      ✨ AI 요청문 만들기
-    </button>
-
-    <button class="reset-btn" onclick="resetForm()">
-      입력 내용 초기화
-    </button>
-
-  </div>
-</section>
-
-<section class="result" id="result">
-  <h2>03. 나만의 AI 요청문이 완성되었어요!</h2>
-  <p>아래 요청문을 복사해 AI 채팅에 붙여넣어 보세요.</p>
-
-  <pre id="promptText"></pre>
-
-  <button onclick="copyPrompt()">요청문 복사하기</button>
-  <button onclick="openChatGPT()">ChatGPT에서 활용하기</button>
-</section>
-
-<div class="notice" id="notice" style="display:none;">
-  <strong>💡 활용 TIP</strong><br>
-  AI가 만들어 준 계획안은 참고 자료로 활용하고,
-  실제 유아의 흥미와 발달 수준, 교실 상황에 맞게
-  교사가 검토하고 수정해 주세요.
+<div class="hero-copy">
+<span class="tag">유아교육 현장을 위한 AI 활용 도구</span>
+<h1>수업과 놀이 계획,<br>이제 <em>AI와 함께</em> 시작해요!</h1>
+<p>AI에게 무엇을 어떻게 요청해야 할지 막막하셨나요?<br>활동의 기본 정보만 입력하면 구체적인 AI 요청문을 만들어 드려요.</p>
+<button class="primary start" onclick="showPlanner()">✏️ AI 요청문 만들기</button>
 </div>
+<div class="hero-art">
+  <span class="sparkle one">✧</span>
+<span class="sparkle two">✦</span>
+<span class="sparkle three">✧</span>
+<span class="sparkle four">✦</span>
+<span class="decor one">✦</span>
+<span class="decor two">✧</span>
+<span class="decor three">✦</span>
 
+<span class="decor cloud">☁</span>
+<span class="decor flower">✿</span>
+<span class="decor book">▱</span>
+<span class="sparkle heart-one">♡</span>
+<span class="sparkle heart-two">♡</span>
+<span class="sparkle star-five">✦</span>
+<img src="cover.png" alt="유아교육과 AI를 상징하는 귀여운 어린이와 로봇 그림" onerror="this.style.display='none';document.getElementById('fallbackArt').style.display='block'">
+
+<div id="fallbackArt" style="display:none;font-size:7rem">🤖🌈🧸</div>
+</div>
+</section>
+<section class="section" id="plannerSection">
+<div class="section-head"><h2>🌼 놀이 계획을 함께 준비해요</h2><p>자세하게 입력할수록 원하는 결과에 가까운 요청문을 만들 수 있어요.</p></div>
+<div class="form-box">
+<button class="example" onclick="fillExample()">🌼 예시 내용 자동 입력하기</button>
+<label for="topic">활동 주제 *</label><input id="topic" placeholder="예: 가을 낙엽">
+<label for="age">유아 연령</label><select id="age"><option>만 3세</option><option selected>만 4세</option><option>만 5세</option><option>혼합 연령</option></select>
+<label for="activity">활동 유형</label><select id="activity"><option>신체 활동</option><option>미술 활동</option><option>언어 활동</option><option>수·과학 활동</option><option>음악 활동</option><option>바깥놀이</option><option>자유 놀이</option><option>기타</option></select>
+<label for="goal">활동 목표</label><textarea id="goal" placeholder="예: 낙엽의 색과 모양을 관찰하고 자연을 느껴보기"></textarea>
+<label for="materials">활용할 재료</label><input id="materials" placeholder="예: 낙엽, 바구니, 돋보기">
+<label for="extra">추가로 고려할 사항</label><textarea id="extra" placeholder="예: 교실에서 쉽게 준비할 수 있는 재료를 활용하고 싶어요."></textarea>
+<div class="actions"><button class="primary" onclick="generatePrompt()">✨ AI 요청문 만들기</button><button class="secondary" onclick="resetForm()">입력 내용 초기화</button></div>
+</div>
+<div class="notice show">💡 <b>활용 TIP</b><br>AI가 만들어 준 계획안은 참고 자료로 활용하고, 실제 유아의 흥미와 발달 수준, 교실 상황에 맞게 교사가 검토하고 수정해 주세요.</div>
+</section>
+<section class="result" id="result">
+<h2>📝 나만의 AI 요청문이 완성되었어요!</h2><p>아래 요청문을 복사해 AI 채팅에 붙여넣어 보세요.</p>
+<pre id="promptText"></pre>
+<div class="actions"><button class="primary" onclick="copyPrompt()">📋 요청문 복사하기</button><button class="primary" onclick="openChatGPT()">💬 ChatGPT에서 활용하기</button></div>
+</section>
 </main>
-
-<footer>
-  유아교육 AI 플래너 · 교사의 창의적인 교육 활동을 응원합니다.
-</footer>
+<footer>유아교육 AI 플래너 · 교사의 창의적인 교육 활동을 응원합니다 🌷</footer>
 
 <script>
-let selectedType = "놀이 계획안";
-function showPlanner() {
-  const planner = document.getElementById("plannerSection");
+let audioContext;
 
-  planner.style.display = "block";
-  document.getElementById("notice").style.display = "block";
+function playSound(type = "click") {
+  audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
 
-  planner.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  const now = audioContext.currentTime;
+
+  function note(frequency, start, duration, volume) {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(frequency, now + start);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    gain.gain.setValueAtTime(0.0001, now + start);
+    gain.gain.exponentialRampToValueAtTime(volume, now + start + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + start + duration);
+
+    oscillator.start(now + start);
+    oscillator.stop(now + start + duration);
+  }
+
+  if (type === "generate") {
+    note(660, 0, 0.25, 0.035);
+    note(880, 0.13, 0.3, 0.035);
+    note(1320, 0.28, 0.55, 0.04);
+    note(1760, 0.42, 0.7, 0.025);
+  } else {
+    note(660, 0, 0.12, 0.025);
+  }
+}
+let bgmAudio = null;
+let bgmPlaying = false;
+
+function startBGM() {
+  if (!bgmAudio) {
+    bgmAudio = new Audio('bgm.mp3');
+    bgmAudio.loop = true;
+    bgmAudio.volume = 0.18;
+  }
+
+  bgmAudio.play().then(() => {
+    bgmPlaying = true;
+    document.getElementById('bgmButton').textContent = '🔇 음악 끄기';
+  }).catch(() => {
+    // 브라우저가 자동 재생을 막으면 첫 화면 클릭을 기다려요.
   });
 }
 
-function selectType(type, card) {
-  selectedType = type;
+function toggleBGM() {
+  const button = document.getElementById('bgmButton');
 
-  document.querySelectorAll(".type-card").forEach(item => {
-    item.classList.remove("active");
-  });
+  if (!bgmAudio) {
+    bgmAudio = new Audio('bgm.mp3');
+    bgmAudio.loop = true;
+    bgmAudio.volume = 0.18;
+  }
 
-  card.classList.add("active");
-
-  document.getElementById("result").classList.remove("show");
+  if (!bgmPlaying) {
+    startBGM();
+  } else {
+    bgmAudio.pause();
+    bgmPlaying = false;
+    button.textContent = '🎵 음악 켜기';
+  }
 }
 
-function fillExample() {
-  document.getElementById("topic").value = "가을 낙엽";
-  document.getElementById("age").value = "만 4세";
-  document.getElementById("activity").value = "신체 활동";
-  document.getElementById("goal").value =
-    "낙엽의 색과 모양을 관찰하고 자연을 느껴보기";
-  document.getElementById("materials").value =
-    "낙엽, 바구니, 돋보기";
-  document.getElementById("extra").value =
-    "교실이나 유치원 주변에서 쉽게 준비할 수 있는 재료를 활용해 주세요.";
+document.addEventListener('DOMContentLoaded', () => {
+  startBGM();
 
-  document.getElementById("result").classList.remove("show");
+  document.addEventListener('click', () => {
+    if (!bgmPlaying) startBGM();
+  }, { once: true });
+});
+
+function showMagicSparkles() {
+  const symbols = ["✦", "✧", "✨", "♡"];
+
+  for (let i = 0; i < 12; i++) {
+    const star = document.createElement("span");
+    star.className = "magic-star";
+    star.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    star.style.left = Math.random() * 90 + 5 + "vw";
+    star.style.top = Math.random() * 75 + 10 + "vh";
+    star.style.animationDelay = Math.random() * 0.3 + "s";
+
+    document.body.appendChild(star);
+
+    setTimeout(() => {
+      star.remove();
+    }, 1500);
+  }
+}
+function showPlanner(){
+  playSound("click");
+  const p=document.getElementById('plannerSection');
+  p.classList.add('show');
+  p.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-function generatePrompt() {
-  const topic = document.getElementById("topic").value.trim();
-  const age = document.getElementById("age").value;
-  const activity = document.getElementById("activity").value;
-  const goal = document.getElementById("goal").value.trim();
-  const materials = document.getElementById("materials").value.trim();
-  const extra = document.getElementById("extra").value.trim();
+function fillExample(){
+  document.getElementById('topic').value='가을 낙엽';
+  document.getElementById('age').value='만 4세';
+  document.getElementById('activity').value='신체 활동';
+  document.getElementById('goal').value='낙엽의 색과 모양을 관찰하고 자연을 느껴보기';
+  document.getElementById('materials').value='낙엽, 바구니, 돋보기';
+  document.getElementById('extra').value='교실이나 유치원 주변에서 쉽게 준비할 수 있는 재료를 활용해 주세요.';
+  document.getElementById('result').classList.remove('show');
+}
 
-  if (!topic) {
-    alert("활동 주제를 먼저 입력해 주세요!");
-    document.getElementById("topic").focus();
+function generatePrompt(){
+  playSound("generate");
+  const topic=document.getElementById('topic').value.trim();
+  const age=document.getElementById('age').value;
+  const activity=document.getElementById('activity').value;
+  const goal=document.getElementById('goal').value.trim();
+  const materials=document.getElementById('materials').value.trim();
+  const extra=document.getElementById('extra').value.trim();
+
+  if(!topic){
+    alert('활동 주제를 먼저 입력해 주세요!');
+    document.getElementById('topic').focus();
     return;
   }
 
-  const prompt = `너는 유아의 발달과 놀이 중심 교육과정을 잘 이해하는 유아교육 전문가야.
-
-나는 유치원 교사이며, 다음 조건에 맞는 ${selectedType}을(를) 계획하고 싶어.
+  const prompt=`너는 유아의 발달과 놀이 중심 교육과정을 잘 이해하는 유아교육 전문가야.
+나는 유치원 교사이며, 다음 조건에 맞는 놀이 계획안을 계획하고 싶어.
 
 [활동 기본 정보]
 - 활동 주제: ${topic}
 - 유아 연령: ${age}
 - 활동 유형: ${activity}
-- 활동 목표: ${goal || "주제와 관련된 경험과 탐색을 즐기기"}
-- 활용 재료: ${materials || "교실에서 쉽게 구할 수 있는 재료"}
-- 추가 고려 사항: ${extra || "특별한 조건 없음"}
+- 활동 목표: ${goal||'주제와 관련된 경험과 탐색을 즐기기'}
+- 활용 재료: ${materials||'교실에서 쉽게 구할 수 있는 재료'}
+- 추가 고려 사항: ${extra||'특별한 조건 없음'}
 
 [작성 요청]
 1. 활동 또는 놀이의 이름
@@ -470,55 +576,48 @@ function generatePrompt() {
 - 유아의 연령과 발달 수준에 적합하게 작성해 줘.
 - 교사가 일방적으로 설명하기보다 유아의 탐색과 참여를 중심으로 구성해 줘.
 - 유아의 다양한 생각과 표현을 존중해 줘.
-- 실제 유치원 교실에서 활용할 수 있도록 구체적이고 현실적으로 작성해 줘.
 - 정해진 답을 강요하지 말고 유아가 스스로 선택하고 경험할 수 있도록 해 줘.
+- 실제 유치원 교실에서 활용할 수 있도록 구체적이고 현실적으로 작성해 줘.
 - 교사가 현장에서 바로 참고할 수 있도록 항목별로 정리해 줘.`;
 
-  document.getElementById("promptText").textContent = prompt;
-
-  const result = document.getElementById("result");
-  result.classList.add("show");
-  result.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById('promptText').textContent=prompt;
+  const r=document.getElementById('result');
+  r.classList.add('show');
+  showMagicSparkles();
+  r.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-async function copyPrompt() {
-  const prompt = document.getElementById("promptText").textContent;
-
-  try {
-    await navigator.clipboard.writeText(prompt);
-    alert("AI 요청문이 복사되었어요!");
-  } catch(error) {
-    alert("복사에 실패했어요. 요청문을 직접 선택해 복사해 주세요.");
+async function copyPrompt(){
+  const t=document.getElementById('promptText').textContent;
+  try{
+    await navigator.clipboard.writeText(t);
+    alert('요청문이 복사되었어요!');
+  }catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=t;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    alert('요청문이 복사되었어요!');
   }
 }
 
-function openChatGPT() {
-  const prompt = document.getElementById("promptText").textContent;
-
-  if (!prompt) {
-    alert("먼저 AI 요청문을 만들어 주세요!");
-    return;
-  }
-
-  navigator.clipboard.writeText(prompt).then(() => {
-    window.open("https://chatgpt.com/", "_blank");
-    alert("요청문이 복사되었어요! ChatGPT에 붙여넣어 주세요.");
-  }).catch(() => {
-    window.open("https://chatgpt.com/", "_blank");
-    alert("ChatGPT가 열렸어요. 요청문 복사하기를 눌러 복사해 주세요.");
-  });
+function openChatGPT(){
+  copyPrompt();
+  window.open('https://chatgpt.com/','_blank');
 }
 
-function resetForm() {
-  document.getElementById("topic").value = "";
-  document.getElementById("age").value = "만 4세";
-  document.getElementById("activity").value = "신체 활동";
-  document.getElementById("goal").value = "";
-  document.getElementById("materials").value = "";
-  document.getElementById("extra").value = "";
-  document.getElementById("result").classList.remove("show");
+function resetForm(){
+  ['topic','goal','materials','extra'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('age').value='만 4세';
+  document.getElementById('activity').selectedIndex=0;
+  document.getElementById('result').classList.remove('show');
+  document.getElementById('topic').focus();
 }
 </script>
-
+<button class="bgm-button" onclick="toggleBGM()" id="bgmButton">
+  🎵 음악 켜기
+</button>
 </body>
 </html>
